@@ -1,0 +1,215 @@
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef, #fecfef, #ffecd2);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #333;
+}
+
+#password-screen {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+#password-screen h2 {
+    margin-bottom: 20px;
+    color: #ff1493;
+}
+
+#password-input {
+    padding: 10px;
+    font-size: 18px;
+    border: 2px solid #ff1493;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    width: 200px;
+}
+
+#submit-password {
+    background: linear-gradient(45deg, #ff6b6b, #ffa500);
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    color: white;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+
+#submit-password:hover {
+    transform: scale(1.05);
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background-color: #fff;
+    border: 2px solid #000;
+    margin: 0 auto;
+    perspective: 1000px;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background-color: #f0f0f0;
+    clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+    transform-origin: bottom center;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+}
+
+.envelope-body {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#open-button {
+    background: linear-gradient(45deg, #ff6b6b, #ffa500);
+    border: none;
+    padding: 20px 40px;
+    font-size: 24px;
+    color: white;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2), 0 0 20px rgba(255, 107, 107, 0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+#open-button:hover {
+    transform: scale(1.1) rotateX(10deg) rotateY(10deg);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3), 0 0 30px rgba(255, 107, 107, 0.7);
+}
+
+#open-button:active {
+    transform: scale(0.95) rotateX(5deg) rotateY(5deg);
+}
+
+.birthday-container {
+    display: none;
+    text-align: center;
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.cake-gif {
+    position: relative;
+    width: 300px;
+    height: 250px;
+    margin: 0 auto 20px;
+    cursor: grab;
+    transform-style: preserve-3d;
+    transition: transform 0.1s ease;
+}
+
+
+
+
+
+.balloons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.balloon {
+    position: absolute;
+    width: 40px;
+    height: 60px;
+    background: radial-gradient(circle at 50% 30%, #ff69b4, #ff1493);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: float 6s infinite linear;
+}
+
+.balloon::before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 20px;
+    background: #fff;
+}
+
+.balloon:nth-child(1) { left: 5%; animation-delay: 0s; background: radial-gradient(circle at 50% 30%, #00bfff, #1e90ff); }
+.balloon:nth-child(2) { left: 15%; animation-delay: 1s; background: radial-gradient(circle at 50% 30%, #32cd32, #228b22); }
+.balloon:nth-child(3) { left: 25%; animation-delay: 2s; background: radial-gradient(circle at 50% 30%, #ffd700, #ff8c00); }
+.balloon:nth-child(4) { left: 35%; animation-delay: 3s; background: radial-gradient(circle at 50% 30%, #ff69b4, #ff1493); }
+.balloon:nth-child(5) { left: 45%; animation-delay: 4s; background: radial-gradient(circle at 50% 30%, #da70d6, #ba55d3); }
+.balloon:nth-child(6) { left: 55%; animation-delay: 5s; background: radial-gradient(circle at 50% 30%, #ff6347, #dc143c); }
+.balloon:nth-child(7) { left: 65%; animation-delay: 6s; background: radial-gradient(circle at 50% 30%, #ff4500, #ff6347); }
+.balloon:nth-child(8) { left: 75%; animation-delay: 7s; background: radial-gradient(circle at 50% 30%, #9370db, #8a2be2); }
+.balloon:nth-child(9) { left: 85%; animation-delay: 8s; background: radial-gradient(circle at 50% 30%, #20b2aa, #008b8b); }
+.balloon:nth-child(10) { left: 95%; animation-delay: 9s; background: radial-gradient(circle at 50% 30%, #ffb6c1, #ff69b4); }
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-100px) rotate(360deg); }
+}
+
+.message {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 20px 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    direction: rtl;
+}
+
+.name {
+    font-size: 36px;
+    color: #ff1493;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.emoji {
+    font-size: 40px;
+    margin: 10px;
+}
+
+.moving-emoji {
+    position: absolute;
+    top: 20%;
+    left: 10%;
+    font-size: 60px;
+    animation: moveAround 10s infinite linear;
+    z-index: 10;
+}
+
+@keyframes moveAround {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(200px, 0) rotate(90deg); }
+    50% { transform: translate(200px, 200px) rotate(180deg); }
+    75% { transform: translate(0, 200px) rotate(270deg); }
+    100% { transform: translate(0, 0) rotate(360deg); }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="password-screen">
+        <h2>Enter Password to Access</h2>
+        <input type="password" id="password-input" placeholder="Password">
+        <button id="submit-password">Enter</button>
+        <p id="error" style="color: red; display: none;">Incorrect password. Try again.</p>
+    </div>
+
+    <div class="envelope" id="envelope" style="display: none;">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+            <button id="open-button">Open</button>
+        </div>
+    </div>
+
+    <div class="birthday-container" id="birthday">
+        <div class="balloons">
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+        </div>
+
+        <div class="moving-emoji">🎂</div>
+
+        <img src="https://media.tenor.com/blHAmAURv7cAAAAj/happy-birthday-cake.gif" alt="3D Birthday Cake" class="cake-gif" id="cake">
+
+        <div class="name">هنية</div>
+
+        <div class="message">
+         ❤️ عيد ميلاد سعيد🎉وكل عام وأنت بألف خير وصحة وعافية وأطال الله عمرك وحفظك لي وجمعني بك بإذن الله🤲🏻أحبك
+        </div>
+    </div>
+
+    <script>
+        const password = "W_H2207";
+
+        document.getElementById('submit-password').addEventListener('click', function() {
+            const input = document.getElementById('password-input').value;
+            if (input === password) {
+                document.getElementById('password-screen').style.display = 'none';
+                document.getElementById('envelope').style.display = 'block';
+            } else {
+                document.getElementById('error').style.display = 'block';
+            }
+        });
+
+        document.getElementById('open-button').addEventListener('click', function() {
+            const envelope = document.getElementById('envelope');
+            const flap = envelope.querySelector('.envelope-flap');
+            flap.style.transform = 'rotateX(180deg)';
+            setTimeout(() => {
+                envelope.style.display = 'none';
+                document.getElementById('birthday').style.display = 'block';
+            }, 500);
+        });
+
+        // Cake interaction
+        const cake = document.getElementById('cake');
+        let isDragging = false;
+        let startX, startY, rotateX = 0, rotateY = 0;
+
+        cake.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.clientX;
+            startY = e.clientY;
+            cake.style.cursor = 'grabbing';
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const deltaX = e.clientX - startX;
+            const deltaY = e.clientY - startY;
+            rotateY += deltaX * 0.5;
+            rotateX -= deltaY * 0.5;
+            cake.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        document.addEventListener('mouseup', () => {
+            isDragging = false;
+            cake.style.cursor = 'grab';
+        });
+    </script>
+</body>
+</html>
