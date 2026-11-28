@@ -1,99 +1,1826 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عيد ميلاد سعيد</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>A Little Something, For You — Happy Birthday</title>
+
+  <!-- Google Fonts for Editorial, Romantic, Script & Arabic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #faf3eb 0%, #f1e3d5 58%, #e3d0bf 100%);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Main interactive canvas */
+    #sceneCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      display: block;
+      z-index: 10;
+      touch-action: none;
+    }
+
+    /* Stage 1 Overlay Typography */
+    .stage1-top-text {
+      font-family: 'Cormorant Garamond', 'Cairo', serif;
+      font-style: italic;
+      color: #5c463d;
+      letter-spacing: 0.02em;
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      padding-top: max(12px, env(safe-area-inset-top));
+    }
+
+    .stage1-top-text.lang-ar {
+      font-family: 'Cairo', 'Amiri', serif;
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .stage1-hint {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      color: #6e584f;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      animation: pulseHint 2.4s ease-in-out infinite;
+      transition: opacity 0.5s ease;
+      padding-bottom: max(14px, env(safe-area-inset-bottom));
+    }
+
+    .stage1-hint.lang-ar {
+      font-family: 'Cairo', sans-serif;
+      letter-spacing: 0;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { opacity: 0.65; transform: translateY(0px); }
+      50% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    /* Stage 2: Cinematic Widescreen Letterbox Overlay */
+    #stage2Overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      background: radial-gradient(circle at 50% 48%, #d81b60 0%, #ad1457 52%, #6a0836 100%);
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    #stage2Overlay.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .letterbox-bar {
+      width: 100%;
+      height: clamp(38px, 8dvh, 76px);
+      background: #0a0608;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.65);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letterbox-top {
+      transform: translateY(-100%);
+    }
+
+    .letterbox-bottom {
+      transform: translateY(100%);
+    }
+
+    #stage2Overlay.active .letterbox-top,
+    #stage2Overlay.active .letterbox-bottom {
+      transform: translateY(0);
+    }
+
+    .cinema-sub-top {
+      font-family: 'Cormorant Garamond', 'Cairo', serif;
+      font-style: italic;
+      color: rgba(255, 240, 245, 0.92);
+      font-size: clamp(1.15rem, 3.2vw, 1.85rem);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.8s ease 0.35s, transform 0.8s ease 0.35s;
+    }
+
+    .cinema-title {
+      font-family: 'Playfair Display', 'Cairo', serif;
+      font-weight: 800;
+      color: #fff6f9;
+      font-size: clamp(2.2rem, 8.2vw, 5.4rem);
+      text-shadow: 0 8px 30px rgba(74, 4, 34, 0.45);
+      letter-spacing: -0.01em;
+      line-height: 1.12;
+      opacity: 0;
+      transform: scale(0.92) translateY(16px);
+      transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.55s,
+                  transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.55s;
+    }
+
+    .cinema-sub-bottom {
+      font-family: 'Cormorant Garamond', 'Cairo', serif;
+      font-style: italic;
+      color: rgba(255, 235, 242, 0.92);
+      font-size: clamp(1.1rem, 3vw, 1.8rem);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.85s ease 1.15s, transform 0.85s ease 1.15s;
+    }
+
+    #stage2Overlay.lang-ar .cinema-sub-top,
+    #stage2Overlay.lang-ar .cinema-title,
+    #stage2Overlay.lang-ar .cinema-sub-bottom {
+      font-family: 'Cairo', 'Amiri', serif;
+      font-style: normal;
+      letter-spacing: 0;
+    }
+
+    #stage2Overlay.active .cinema-sub-top,
+    #stage2Overlay.active .cinema-title,
+    #stage2Overlay.active .cinema-sub-bottom {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Golden Hand-Drawn Swoosh SVG Animation */
+    .gold-swoosh-path {
+      stroke-dasharray: 620;
+      stroke-dashoffset: 620;
+      transition: stroke-dashoffset 1.15s cubic-bezier(0.37, 0, 0.23, 1) 0.85s;
+    }
+
+    #stage2Overlay.active .gold-swoosh-path {
+      stroke-dashoffset: 0;
+    }
+
+    /* Stage 3: Blooming Tree Responsive Typography Zone */
+    #stage3TextContainer {
+      position: fixed;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      max-width: 100vw;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #stage3TextContainer.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Mobile Portrait: Dedicated Bottom Zone below the Tree */
+    @media (max-width: 767px) and (orientation: portrait) {
+      #stage3TextContainer {
+        left: 0;
+        right: 0;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        padding: 10px 16px;
+        text-align: center;
+        background: linear-gradient(to top, rgba(247, 236, 224, 0.96) 76%, rgba(247, 236, 224, 0));
+      }
+    }
+
+    /* Tablet, Landscape & Desktop: Clean Left Editorial Zone with Safe Padding */
+    @media (min-width: 768px), (orientation: landscape) {
+      #stage3TextContainer {
+        left: clamp(24px, 5vw, 84px);
+        bottom: clamp(28px, 10dvh, 92px);
+        max-width: min(46vw, 540px);
+      }
+      #stage3TextContainer[dir="ltr"] {
+        text-align: left;
+      }
+      #stage3TextContainer[dir="rtl"] {
+        text-align: right;
+      }
+    }
+
+    .s3-line-1 {
+      font-family: 'Plus Jakarta Sans', 'Cormorant Garamond', serif;
+      font-weight: 600;
+      color: #6b4e45;
+      font-size: clamp(0.76rem, 2.2vw, 1.05rem);
+      letter-spacing: 0.12em;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.9s ease 0.3s, transform 0.9s ease 0.3s;
+    }
+
+    .s3-script-title {
+      font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+      font-weight: 700;
+      color: #b5174b;
+      text-shadow: 0 4px 18px rgba(181, 23, 75, 0.14);
+      font-size: clamp(1.22rem, 3.6vw, 2.05rem);
+      line-height: 1.32;
+      padding: 2px 4px;
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+      transition: opacity 1.1s ease 0.85s, transform 1.1s ease 0.85s;
+    }
+
+    .s3-line-2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 600;
+      color: #5c433b;
+      font-size: clamp(0.95rem, 2.4vw, 1.3rem);
+      line-height: 1.35;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.9s ease 1.45s, transform 0.9s ease 1.45s;
+    }
+
+    .s3-recipient-badge {
+      font-family: 'Great Vibes', 'Cormorant Garamond', cursive;
+      font-weight: 600;
+      color: #8f1d45;
+      font-size: clamp(1.25rem, 3.2vw, 1.85rem);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.9s ease 1.8s, transform 0.9s ease 1.8s;
+    }
+
+    /* Arabic Typography Overrides for Stage 3 */
+    #stage3TextContainer.lang-ar .s3-line-1 {
+      font-family: 'Cairo', 'Amiri', sans-serif;
+      letter-spacing: 0;
+      font-size: clamp(0.88rem, 2.4vw, 1.25rem);
+    }
+
+    #stage3TextContainer.lang-ar .s3-script-title {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-weight: 700;
+      font-size: clamp(1.25rem, 3.8vw, 2.15rem);
+      line-height: 1.42;
+    }
+
+    #stage3TextContainer.lang-ar .s3-line-2 {
+      font-family: 'Cairo', 'Amiri', sans-serif;
+      font-style: normal;
+      font-size: clamp(0.88rem, 2.3vw, 1.22rem);
+    }
+
+    #stage3TextContainer.lang-ar .s3-recipient-badge {
+      font-family: 'Cairo', 'Amiri', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1rem, 2.6vw, 1.4rem);
+    }
+
+    #stage3TextContainer.active .s3-line-1,
+    #stage3TextContainer.active .s3-script-title,
+    #stage3TextContainer.active .s3-line-2,
+    #stage3TextContainer.active .s3-recipient-badge {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Subtle Glass Control Buttons (40px+ accessible touch target) */
+    .glass-btn {
+      min-height: 40px;
+      min-width: 40px;
+      background: rgba(255, 250, 246, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(138, 102, 88, 0.25);
+      color: #5c433b;
+      box-shadow: 0 4px 16px rgba(92, 67, 59, 0.08);
+      transition: all 0.22s ease;
+    }
+
+    .glass-btn:hover, .glass-btn:active {
+      background: rgba(255, 255, 255, 0.96);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(181, 23, 75, 0.15);
+      color: #b5174b;
+    }
+  </style>
 </head>
 <body>
-    <div id="password-screen">
-        <h2>Enter Password to Access</h2>
-        <input type="password" id="password-input" placeholder="Password">
-        <button id="submit-password">Enter</button>
-        <p id="error" style="color: red; display: none;">Incorrect password. Try again.</p>
+
+  <!-- Interactive Canvas for Bow/Arrow, Burst, Expansion & Blooming Heart Tree -->
+  <canvas id="sceneCanvas"></canvas>
+
+  <!-- Stage 1 Top & Bottom Labels -->
+  <div id="stage1UI" class="fixed inset-0 z-20 pointer-events-none flex flex-col justify-between items-center px-5">
+    <div id="stage1TopLabel" class="stage1-top-text text-xl sm:text-2xl md:text-3xl text-center mt-12 sm:mt-8">
+      a little something, for you
+    </div>
+    <div id="stage1BottomHint" class="stage1-hint text-xs sm:text-sm text-center mb-2">
+      PULL &amp; RELEASE TO SHOOT
+    </div>
+  </div>
+
+  <!-- Stage 2: Cinematic Letterbox Reveal -->
+  <div id="stage2Overlay" aria-hidden="true">
+    <div class="letterbox-bar letterbox-top"></div>
+
+    <div class="flex-1 flex flex-col items-center justify-center px-5 text-center relative">
+      <p id="cinemaSubTop" class="cinema-sub-top mb-2">
+        make a wish...
+      </p>
+
+      <div class="relative inline-block max-w-full">
+        <h1 id="cinemaMainTitle" class="cinema-title px-2">
+          Happy Birthday
+        </h1>
+
+        <!-- Golden Hand-Drawn Elliptical Swoosh -->
+        <svg class="w-[82vw] max-w-[480px] h-9 sm:h-12 mx-auto -mt-1 overflow-visible" viewBox="0 0 520 56" fill="none">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f6d365" stop-opacity="0.2" />
+              <stop offset="25%" stop-color="#ffd97d" stop-opacity="1" />
+              <stop offset="55%" stop-color="#fff1b8" stop-opacity="1" />
+              <stop offset="85%" stop-color="#e6b44c" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#f6d365" stop-opacity="0.1" />
+            </linearGradient>
+          </defs>
+          <path
+            class="gold-swoosh-path"
+            d="M 24 26 C 120 46, 395 45, 496 20 C 445 36, 175 49, 68 34"
+            stroke="url(#goldGrad)"
+            stroke-width="3.2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+
+      <p id="cinemaSubBottom" class="cinema-sub-bottom mt-1">
+        to someone worth celebrating
+      </p>
+
+      <button
+        id="skipToTreeBtn"
+        type="button"
+        class="mt-7 min-h-[40px] text-xs uppercase tracking-[0.2em] text-pink-100/80 hover:text-white transition-opacity duration-300 font-['Plus_Jakarta_Sans'] py-2 px-5 rounded-full border border-pink-200/30 hover:border-pink-200/70 cursor-pointer"
+      >
+        continue &rarr;
+      </button>
     </div>
 
-    <div class="envelope" id="envelope" style="display: none;">
-        <div class="envelope-flap"></div>
-        <div class="envelope-body">
-            <button id="open-button">Open</button>
+    <div class="letterbox-bar letterbox-bottom"></div>
+  </div>
+
+  <!-- Stage 3: Blooming Tree Romantic Typography (Zero Clipping on Mobile & Desktop) -->
+  <div id="stage3TextContainer" dir="ltr">
+    <p id="treeEyebrow" class="s3-line-1 uppercase mb-0.5">
+      ON YOUR SPECIAL BIRTHDAY
+    </p>
+    <h2 id="treeMainTitle" class="s3-script-title my-0.5">
+      Happy birthday to my dear one and the love of my heart! I love you so much and wish you a long life full of success. I love you, my sweetie ❤️😊🥳
+    </h2>
+    <p id="treeRecipientLine" class="s3-recipient-badge mb-0.5 hidden"></p>
+    <p id="treeSubQuote" class="s3-line-2 mt-0.5">
+      Wishing you endless joy, warmth, and every dream coming true
+    </p>
+  </div>
+
+  <!-- Corner Controls (Language Toggle, Customize & Replay with Safe Area Insets) -->
+  <div
+    class="fixed z-40 flex items-center gap-1.5 sm:gap-2 max-w-[calc(100vw-24px)]"
+    style="top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right));"
+  >
+    <button
+      id="langToggleBtn"
+      type="button"
+      title="Switch Language | تغيير اللغة"
+      class="glass-btn rounded-full px-3 py-2 flex items-center gap-1.5 text-xs font-['Plus_Jakarta_Sans','Cairo',sans-serif] font-semibold cursor-pointer"
+    >
+      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 010 18M12 3a14.5 14.5 0 000 18" />
+      </svg>
+      <span id="langToggleLabel">عربي</span>
+    </button>
+
+    <button
+      id="customizeBtn"
+      type="button"
+      title="Customize Message"
+      class="glass-btn rounded-full px-3 py-2 flex items-center gap-1.5 text-xs font-['Plus_Jakarta_Sans','Cairo',sans-serif] font-semibold cursor-pointer"
+    >
+      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
+      </svg>
+      <span id="customizeBtnLabel">Customize</span>
+    </button>
+
+    <button
+      id="replayBtn"
+      type="button"
+      title="Replay Animation"
+      class="glass-btn rounded-full px-3 py-2 flex items-center gap-1.5 text-xs font-['Plus_Jakarta_Sans','Cairo',sans-serif] font-semibold cursor-pointer"
+    >
+      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+      </svg>
+      <span id="replayBtnLabel">Replay</span>
+    </button>
+  </div>
+
+  <!-- Personalize Modal (Hidden by default) -->
+  <div
+    id="customizeModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-sm p-4"
+  >
+    <div id="modalCard" dir="ltr" class="bg-[#fdf8f3] border border-[#e3d0bf] rounded-2xl shadow-2xl max-w-md w-full p-5 sm:p-6 text-[#4a352d]">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modalTitle" class="font-['Plus_Jakarta_Sans','Cairo',sans-serif] text-lg font-bold text-[#8f1d45]">Personalize Your Wish</h3>
+        <button id="closeModalBtn" type="button" class="text-[#7c6258] hover:text-[#b5174b] p-2 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-3.5 font-['Plus_Jakarta_Sans','Cairo',sans-serif] text-xs">
+        <div>
+          <label id="labelName" class="block font-semibold mb-1 text-[#6b4e45]">Recipient Name (Optional)</label>
+          <input
+            id="inputName"
+            type="text"
+            maxlength="30"
+            placeholder="e.g., Sarah, Mom, My Love..."
+            class="w-full rounded-xl border border-[#d8c3b3] bg-white px-3.5 py-2.5 text-sm text-[#4a352d] focus:outline-none focus:border-[#d81b60]"
+          />
         </div>
+
+        <div>
+          <label id="labelOpening" class="block font-semibold mb-1 text-[#6b4e45]">Eyebrow / Opening Line</label>
+          <input
+            id="inputOpening"
+            type="text"
+            maxlength="60"
+            class="w-full rounded-xl border border-[#d8c3b3] bg-white px-3.5 py-2.5 text-sm text-[#4a352d] focus:outline-none focus:border-[#d81b60]"
+          />
+        </div>
+
+        <div>
+          <label id="labelMainGreeting" class="block font-semibold mb-1 text-[#6b4e45]">Main Birthday Message</label>
+          <textarea
+            id="inputMainGreeting"
+            rows="2"
+            maxlength="180"
+            class="w-full rounded-xl border border-[#d8c3b3] bg-white px-3.5 py-2 text-sm text-[#4a352d] focus:outline-none focus:border-[#d81b60] resize-none"
+          ></textarea>
+        </div>
+
+        <div>
+          <label id="labelClosing" class="block font-semibold mb-1 text-[#6b4e45]">Footer / Closing Wish</label>
+          <input
+            id="inputClosing"
+            type="text"
+            maxlength="90"
+            class="w-full rounded-xl border border-[#d8c3b3] bg-white px-3.5 py-2.5 text-sm text-[#4a352d] focus:outline-none focus:border-[#d81b60]"
+          />
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-2.5 font-['Plus_Jakarta_Sans','Cairo',sans-serif] text-xs">
+        <button
+          id="cancelModalBtn"
+          type="button"
+          class="min-h-[40px] px-4 py-2 rounded-xl border border-[#d8c3b3] text-[#6b4e45] hover:bg-[#f3e7dc] cursor-pointer"
+        >
+          Cancel
+        </button>
+        <button
+          id="applyCustomBtn"
+          type="button"
+          class="min-h-[40px] px-5 py-2 rounded-xl bg-gradient-to-r from-[#d81b60] to-[#ad1457] text-white font-bold shadow-md hover:opacity-95 cursor-pointer"
+        >
+          Apply &amp; Replay
+        </button>
+      </div>
     </div>
+  </div>
 
-    <div class="birthday-container" id="birthday">
-        <div class="balloons">
-            <div class="balloon"></div>
-            <div class="balloon"></div>
-            <div class="balloon"></div>
-            <div class="balloon"></div>
-            <div class="balloon"></div>
-            <div class="balloon"></div>
-            <div class="balloon"></div>
-            <div class="balloon"></div>
-            <div class="balloon"></div>
-            <div class="balloon"></div>
-        </div>
+  <script>
+    /**
+     * Responsive Mobile-First & Desktop Interactive Cupid Bow & Heart Tree Experience
+     * - Default language: English ('en') with instant toggle to Arabic ('ar') + RTL/LTR layout
+     * - Lush, densely filled 3D heart tree canopy on both mobile and desktop
+     */
+    (function () {
+      const canvas = document.getElementById('sceneCanvas');
+      const ctx = canvas.getContext('2d');
 
-        <div class="moving-emoji">🎂</div>
+      // UI References
+      const stage1UI = document.getElementById('stage1UI');
+      const stage1TopLabel = document.getElementById('stage1TopLabel');
+      const stage1BottomHint = document.getElementById('stage1BottomHint');
+      const stage2Overlay = document.getElementById('stage2Overlay');
+      const cinemaSubTop = document.getElementById('cinemaSubTop');
+      const cinemaMainTitle = document.getElementById('cinemaMainTitle');
+      const cinemaSubBottom = document.getElementById('cinemaSubBottom');
+      const skipToTreeBtn = document.getElementById('skipToTreeBtn');
+      const stage3TextContainer = document.getElementById('stage3TextContainer');
+      const treeEyebrow = document.getElementById('treeEyebrow');
+      const treeMainTitle = document.getElementById('treeMainTitle');
+      const treeRecipientLine = document.getElementById('treeRecipientLine');
+      const treeSubQuote = document.getElementById('treeSubQuote');
 
-        <img src="https://media.tenor.com/blHAmAURv7cAAAAj/happy-birthday-cake.gif" alt="3D Birthday Cake" class="cake-gif" id="cake">
+      // Controls & Modal
+      const langToggleBtn = document.getElementById('langToggleBtn');
+      const langToggleLabel = document.getElementById('langToggleLabel');
+      const customizeBtn = document.getElementById('customizeBtn');
+      const customizeBtnLabel = document.getElementById('customizeBtnLabel');
+      const replayBtn = document.getElementById('replayBtn');
+      const replayBtnLabel = document.getElementById('replayBtnLabel');
+      const customizeModal = document.getElementById('customizeModal');
+      const modalCard = document.getElementById('modalCard');
+      const modalTitle = document.getElementById('modalTitle');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const cancelModalBtn = document.getElementById('cancelModalBtn');
+      const applyCustomBtn = document.getElementById('applyCustomBtn');
+      const labelName = document.getElementById('labelName');
+      const labelOpening = document.getElementById('labelOpening');
+      const labelMainGreeting = document.getElementById('labelMainGreeting');
+      const labelClosing = document.getElementById('labelClosing');
+      const inputName = document.getElementById('inputName');
+      const inputOpening = document.getElementById('inputOpening');
+      const inputMainGreeting = document.getElementById('inputMainGreeting');
+      const inputClosing = document.getElementById('inputClosing');
 
-        <div class="name">هنية</div>
+      // Localization Dictionaries (English Default + Arabic)
+      const TRANSLATIONS = {
+        en: {
+          dir: 'ltr',
+          toggleBtnText: 'عربي',
+          customizeBtnText: 'Customize',
+          replayBtnText: 'Replay',
+          stage1Top: 'a little something, for you',
+          stage1Hint: 'PULL & RELEASE TO SHOOT',
+          cinemaTop: 'make a wish...',
+          cinemaTitle: 'Happy Birthday',
+          cinemaBottom: 'to someone worth celebrating',
+          skipBtn: 'continue →',
+          eyebrow: 'ON YOUR SPECIAL BIRTHDAY',
+          mainMessage: 'Happy birthday to my dear one and the love of my heart! I love you so much and wish you a long life full of success. I love you, my sweetie ❤️😊🥳',
+          footerMessage: 'Wishing you endless joy, warmth, and every dream coming true',
+          recipientPrefix: 'To ',
+          modalTitle: 'Personalize Your Wish',
+          labelName: 'Recipient Name (Optional)',
+          placeholderName: 'e.g., Sarah, Mom, My Love...',
+          labelOpening: 'Eyebrow / Opening Line',
+          labelMainGreeting: 'Main Birthday Message',
+          labelClosing: 'Footer / Closing Wish',
+          cancelBtn: 'Cancel',
+          applyBtn: 'Apply & Replay'
+        },
+        ar: {
+          dir: 'rtl',
+          toggleBtnText: 'English',
+          customizeBtnText: 'تخصيص',
+          replayBtnText: 'إعادة',
+          stage1Top: 'هدية صغيرة من القلب إليكِ',
+          stage1Hint: 'اسحب القوس وأطلق السهم',
+          cinemaTop: 'تمنّي أمنية...',
+          cinemaTitle: 'عيد ميلاد سعيد',
+          cinemaBottom: 'لمن يستحق كل الفرح والحب',
+          skipBtn: 'متابعة ←',
+          eyebrow: 'في يوم ميلادك المميز',
+          mainMessage: 'عيد ميلاد عزيزتي وحبيبت قلبي أحبك كثيرا وأتمنى لك عمر طويل وحياة مليئة بالنجاحات  أحبك حلوتي ❤️😊🥳',
+          footerMessage: 'كل عام وأنت أجمل ما في الحياة وأسعد الناس',
+          recipientPrefix: 'إلى ',
+          modalTitle: 'تخصيص رسالة التهنئة',
+          labelName: 'اسم الشخص (اختياري)',
+          placeholderName: 'مثال: سارة، أمي، حبيبتي...',
+          labelOpening: 'العبارة الافتتاحية',
+          labelMainGreeting: 'رسالة التهنئة الرئيسية',
+          labelClosing: 'عبارة التهنئة الختامية',
+          cancelBtn: 'إلغاء',
+          applyBtn: 'تطبيق وإعادة العرض'
+        }
+      };
 
-        <div class="message">
-         ❤️ عيد ميلاد سعيد🎉وكل عام وأنت بألف خير وصحة وعافية وأطال الله عمرك وحفظك لي وجمعني بك بإذن الله🤲🏻أحبك
-        </div>
-    </div>
+      let currentLang = 'en';
+      const customByLang = {
+        en: { name: '', opening: null, main: null, footer: null },
+        ar: { name: '', opening: null, main: null, footer: null }
+      };
 
-    <script>
-        const password = "W_H2207";
+      function getActiveContent(lang = currentLang) {
+        const base = TRANSLATIONS[lang];
+        const custom = customByLang[lang];
+        return {
+          name: custom.name || '',
+          opening: custom.opening !== null ? custom.opening : base.eyebrow,
+          main: custom.main !== null ? custom.main : base.mainMessage,
+          footer: custom.footer !== null ? custom.footer : base.footerMessage
+        };
+      }
 
-        document.getElementById('submit-password').addEventListener('click', function() {
-            const input = document.getElementById('password-input').value;
-            if (input === password) {
-                document.getElementById('password-screen').style.display = 'none';
-                document.getElementById('envelope').style.display = 'block';
-            } else {
-                document.getElementById('error').style.display = 'block';
+      function applyLanguageUI(lang) {
+        currentLang = lang;
+        const t = TRANSLATIONS[lang];
+        const content = getActiveContent(lang);
+
+        document.documentElement.lang = lang;
+        document.documentElement.dir = t.dir;
+
+        langToggleLabel.textContent = t.toggleBtnText;
+        customizeBtnLabel.textContent = t.customizeBtnText;
+        replayBtnLabel.textContent = t.replayBtnText;
+
+        // Stage 1
+        stage1TopLabel.textContent = lang === 'en' ? t.stage1Top : content.opening;
+        stage1TopLabel.classList.toggle('lang-ar', lang === 'ar');
+        stage1BottomHint.textContent = t.stage1Hint;
+        stage1BottomHint.classList.toggle('lang-ar', lang === 'ar');
+
+        // Stage 2
+        cinemaSubTop.textContent = t.cinemaTop;
+        cinemaMainTitle.textContent = t.cinemaTitle;
+        cinemaSubBottom.textContent = t.cinemaBottom;
+        skipToTreeBtn.textContent = t.skipBtn;
+        stage2Overlay.classList.toggle('lang-ar', lang === 'ar');
+
+        // Stage 3
+        stage3TextContainer.dir = t.dir;
+        stage3TextContainer.classList.toggle('lang-ar', lang === 'ar');
+        treeEyebrow.textContent = content.opening;
+        treeMainTitle.textContent = content.main;
+        treeSubQuote.textContent = content.footer;
+
+        if (content.name) {
+          treeRecipientLine.textContent = `${t.recipientPrefix}${content.name}`;
+          treeRecipientLine.classList.remove('hidden');
+        } else {
+          treeRecipientLine.textContent = '';
+          treeRecipientLine.classList.add('hidden');
+        }
+
+        // Modal labels & inputs
+        modalCard.dir = t.dir;
+        modalTitle.textContent = t.modalTitle;
+        labelName.textContent = t.labelName;
+        inputName.placeholder = t.placeholderName;
+        labelOpening.textContent = t.labelOpening;
+        labelMainGreeting.textContent = t.labelMainGreeting;
+        labelClosing.textContent = t.labelClosing;
+        cancelModalBtn.textContent = t.cancelBtn;
+        applyCustomBtn.textContent = t.applyBtn;
+
+        inputName.value = content.name;
+        inputOpening.value = content.opening;
+        inputOpening.dir = t.dir;
+        inputMainGreeting.value = content.main;
+        inputMainGreeting.dir = t.dir;
+        inputClosing.value = content.footer;
+        inputClosing.dir = t.dir;
+      }
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function isPortraitMobile() {
+        return width < 768 && height >= width;
+      }
+
+      // State Machine: 'BOW_IDLE' | 'BOW_DRAGGING' | 'ARROW_FLYING' | 'HEART_EXPANDING' | 'CINEMA_REVEAL' | 'TREE_GROWING'
+      let state = 'BOW_IDLE';
+      let stage2Timer = null;
+      let lastTime = performance.now();
+
+      // Ambient Dust Motes
+      let dustParticles = [];
+
+      // Act 1: Target Heart & Bow
+      const targetHeart = {
+        x: 0,
+        y: 0,
+        baseRadius: 52,
+        pulsePhase: 0,
+        hitScale: 1,
+        expandRadius: 0
+      };
+
+      const bow = {
+        x: 0,
+        y: 0,
+        baseAngle: -Math.PI / 2,
+        angle: -Math.PI / 2,
+        radius: 62,
+        pullDistance: 0,
+        maxPull: 90,
+        stringVibration: 0,
+        vibrationTime: 0
+      };
+
+      const dragState = {
+        active: false,
+        pointerId: null,
+        startX: 0,
+        startY: 0,
+        currX: 0,
+        currY: 0
+      };
+
+      const arrow = {
+        x: 0,
+        y: 0,
+        vx: 0,
+        vy: 0,
+        angle: -Math.PI / 2,
+        length: 108,
+        inFlight: false,
+        embedded: false,
+        trail: []
+      };
+
+      let burstParticles = [];
+
+      // Act 3: Lush Full Heart Tree & Canopy
+      let treeBranches = [];
+      let canopyBlossoms = [];
+      let fallingPetals = [];
+      let treeGrowthProgress = 0;
+      let canopyBloomStarted = false;
+      let heartSpriteCache = [];
+
+      function createHeartSprite(baseHex, lightHex, darkHex, spriteSize = 64) {
+        const off = document.createElement('canvas');
+        off.width = spriteSize;
+        off.height = spriteSize;
+        const octx = off.getContext('2d');
+
+        const s = spriteSize * 0.36;
+        octx.save();
+        octx.translate(spriteSize * 0.5, spriteSize * 0.5 - s * 0.44);
+
+        // Soft drop shadow
+        octx.save();
+        octx.shadowColor = 'rgba(95, 10, 42, 0.24)';
+        octx.shadowBlur = 4;
+        octx.shadowOffsetY = 2;
+
+        const grad = octx.createRadialGradient(-s * 0.22, s * 0.2, s * 0.06, 0, s * 0.5, s * 1.15);
+        grad.addColorStop(0, lightHex);
+        grad.addColorStop(0.42, baseHex);
+        grad.addColorStop(1, darkHex);
+
+        traceHeartPath(octx, s);
+        octx.fillStyle = grad;
+        octx.fill();
+        octx.restore();
+
+        // Glossy 3D highlight on upper-left lobe
+        octx.save();
+        traceHeartPath(octx, s);
+        octx.clip();
+
+        octx.translate(-s * 0.25, s * 0.22);
+        octx.rotate(-0.48);
+        const spec = octx.createLinearGradient(0, -s * 0.16, 0, s * 0.16);
+        spec.addColorStop(0, 'rgba(255, 255, 255, 0.78)');
+        spec.addColorStop(1, 'rgba(255, 255, 255, 0.05)');
+        octx.fillStyle = spec;
+        octx.beginPath();
+        octx.ellipse(0, 0, s * 0.21, s * 0.1, 0, 0, Math.PI * 2);
+        octx.fill();
+        octx.restore();
+
+        octx.restore();
+        return off;
+      }
+
+      function initHeartSprites() {
+        const themes = [
+          { base: '#ff4d8d', light: '#ffa6c9', dark: '#b5174b' },
+          { base: '#e91e63', light: '#ff85b3', dark: '#880e4f' },
+          { base: '#ff7096', light: '#ffc2d4', dark: '#c9184a' },
+          { base: '#f06292', light: '#f8bbd0', dark: '#ad1457' },
+          { base: '#ff3b7f', light: '#ff9ebb', dark: '#9c0d43' },
+          { base: '#f7a072', light: '#ffe5d4', dark: '#c85a32' },
+          { base: '#ffc15e', light: '#fff0b8', dark: '#c97b16' }
+        ];
+        heartSpriteCache = themes.map((t) => createHeartSprite(t.base, t.light, t.dark, 64));
+      }
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        updateLayoutAnchors();
+      }
+
+      function updateLayoutAnchors() {
+        const portrait = isPortraitMobile();
+        const minDim = Math.min(width, height);
+
+        if (portrait) {
+          targetHeart.x = width * 0.5;
+          targetHeart.y = height * 0.29;
+          targetHeart.baseRadius = Math.max(42, Math.min(54, minDim * 0.125));
+
+          bow.x = width * 0.5;
+          bow.y = height * 0.73;
+          bow.radius = Math.max(52, Math.min(64, minDim * 0.15));
+          arrow.length = Math.max(92, Math.min(110, minDim * 0.25));
+        } else {
+          targetHeart.x = width * 0.64;
+          targetHeart.y = height * 0.34;
+          targetHeart.baseRadius = Math.max(48, Math.min(64, minDim * 0.085));
+
+          bow.x = Math.max(120, width * 0.25);
+          bow.y = height * 0.70;
+          bow.radius = Math.max(58, Math.min(72, minDim * 0.095));
+          arrow.length = Math.max(106, Math.min(126, minDim * 0.16));
+        }
+
+        bow.baseAngle = Math.atan2(targetHeart.y - bow.y, targetHeart.x - bow.x);
+        if (state === 'BOW_IDLE') {
+          bow.angle = bow.baseAngle;
+        }
+
+        if (state === 'TREE_GROWING') {
+          const prevProgress = treeGrowthProgress;
+          const prevBloomed = canopyBloomStarted;
+          buildTreeStructure();
+          treeGrowthProgress = prevProgress;
+          canopyBloomStarted = prevBloomed;
+          if (canopyBloomStarted) {
+            canopyBlossoms.forEach((b) => {
+              b.bloomTime = b.delay + 1;
+              b.currentScale = 1;
+            });
+          }
+        }
+      }
+
+      function initDust() {
+        dustParticles = [];
+        const count = Math.min(44, Math.floor((width * height) / 22000));
+        for (let i = 0; i < count; i++) {
+          dustParticles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 1 + Math.random() * 2.1,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: -0.1 - Math.random() * 0.22,
+            alpha: 0.22 + Math.random() * 0.42,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      // 1:1 Aspect Ratio Smooth Parametric Heart Path centered at (0,0) with size s
+      function traceHeartPath(context, s) {
+        context.beginPath();
+        const topCurveHeight = s * 0.3;
+        context.moveTo(0, topCurveHeight);
+        context.bezierCurveTo(0, -s * 0.15, -s * 0.65, -s * 0.15, -s * 0.65, topCurveHeight);
+        context.bezierCurveTo(-s * 0.65, s * 0.68, 0, s * 0.92, 0, s * 1.15);
+        context.bezierCurveTo(0, s * 0.92, s * 0.65, s * 0.68, s * 0.65, topCurveHeight);
+        context.bezierCurveTo(s * 0.65, -s * 0.15, 0, -s * 0.15, 0, topCurveHeight);
+        context.closePath();
+      }
+
+      // Draw Glossy 3D Pink Target Heart (Act 1)
+      function drawGlossyTargetHeart() {
+        const pulse = 1 + Math.sin(targetHeart.pulsePhase) * 0.045;
+        const scale = pulse * targetHeart.hitScale;
+        const s = targetHeart.baseRadius * scale;
+
+        ctx.save();
+        ctx.translate(targetHeart.x, targetHeart.y - s * 0.42);
+
+        const auraGrad = ctx.createRadialGradient(0, s * 0.45, s * 0.1, 0, s * 0.45, s * 2.1);
+        auraGrad.addColorStop(0, 'rgba(255, 77, 141, 0.34)');
+        auraGrad.addColorStop(0.55, 'rgba(255, 117, 168, 0.14)');
+        auraGrad.addColorStop(1, 'rgba(255, 77, 141, 0)');
+        ctx.fillStyle = auraGrad;
+        ctx.beginPath();
+        ctx.arc(0, s * 0.45, s * 2.1, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(180, 20, 75, 0.34)';
+        ctx.shadowBlur = 22;
+        ctx.shadowOffsetY = 10;
+
+        const heartGrad = ctx.createRadialGradient(-s * 0.22, s * 0.15, s * 0.08, 0, s * 0.48, s * 1.15);
+        heartGrad.addColorStop(0, '#ff85b3');
+        heartGrad.addColorStop(0.35, '#ff3377');
+        heartGrad.addColorStop(0.78, '#d81b60');
+        heartGrad.addColorStop(1, '#9c0d43');
+
+        traceHeartPath(ctx, s);
+        ctx.fillStyle = heartGrad;
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        traceHeartPath(ctx, s);
+        ctx.clip();
+
+        ctx.save();
+        ctx.translate(-s * 0.26, s * 0.2);
+        ctx.rotate(-0.48);
+        const specGrad = ctx.createLinearGradient(0, -s * 0.18, 0, s * 0.18);
+        specGrad.addColorStop(0, 'rgba(255, 255, 255, 0.78)');
+        specGrad.addColorStop(1, 'rgba(255, 255, 255, 0.04)');
+        ctx.fillStyle = specGrad;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, s * 0.22, s * 0.11, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.beginPath();
+        ctx.arc(-s * 0.37, s * 0.34, s * 0.045, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(255, 195, 218, 0.45)';
+        ctx.lineWidth = 2.4;
+        traceHeartPath(ctx, s * 0.97);
+        ctx.stroke();
+
+        ctx.restore();
+        ctx.restore();
+      }
+
+      // Draw Cupid Bow & Arrow (Act 1)
+      function drawBowAndArrow() {
+        ctx.save();
+        ctx.translate(bow.x, bow.y);
+        ctx.rotate(bow.angle);
+
+        const R = bow.radius;
+        const pull = bow.pullDistance;
+
+        const topTipX = -R * 0.18 - pull * 0.14;
+        const topTipY = -R * 0.96 + pull * 0.08;
+        const botTipX = -R * 0.18 - pull * 0.14;
+        const botTipY = R * 0.96 - pull * 0.08;
+
+        let vibOffset = 0;
+        if (bow.stringVibration > 0.01) {
+          vibOffset = Math.sin(bow.vibrationTime * 48) * bow.stringVibration;
+        }
+
+        const nockX = -R * 0.18 - pull + vibOffset;
+        const nockY = 0;
+
+        ctx.beginPath();
+        ctx.moveTo(topTipX, topTipY);
+        ctx.lineTo(nockX, nockY);
+        ctx.lineTo(botTipX, botTipY);
+        ctx.strokeStyle = 'rgba(42, 30, 27, 0.72)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.16)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 5;
+
+        ctx.beginPath();
+        ctx.moveTo(topTipX, topTipY);
+        ctx.bezierCurveTo(R * 0.25, -R * 0.72, R * 0.36, -R * 0.28, R * 0.26, 0);
+        ctx.bezierCurveTo(R * 0.36, R * 0.28, R * 0.25, R * 0.72, botTipX, botTipY);
+        ctx.strokeStyle = '#1e1918';
+        ctx.lineWidth = 4.6;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(R * 0.29, -10);
+        ctx.lineTo(R * 0.29, 10);
+        ctx.strokeStyle = '#b5174b';
+        ctx.lineWidth = 5.4;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.restore();
+
+        if (state === 'BOW_DRAGGING' && pull > 6) {
+          const alpha = Math.min(0.48, (pull / bow.maxPull) * 0.55);
+          ctx.save();
+          ctx.setLineDash([4, 8]);
+          ctx.beginPath();
+          ctx.moveTo(R * 0.45, 0);
+          ctx.lineTo(R * 0.45 + 110 + pull * 1.2, 0);
+          ctx.strokeStyle = `rgba(216, 27, 96, ${alpha})`;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (!arrow.inFlight && !arrow.embedded) {
+          drawArrowGraphic(ctx, nockX, 0, arrow.length);
+        }
+
+        ctx.restore();
+
+        if (arrow.inFlight || arrow.embedded) {
+          if (arrow.inFlight && arrow.trail.length > 1) {
+            for (let i = 1; i < arrow.trail.length; i++) {
+              const t0 = arrow.trail[i - 1];
+              const t1 = arrow.trail[i];
+              const ratio = i / arrow.trail.length;
+              ctx.beginPath();
+              ctx.moveTo(t0.x, t0.y);
+              ctx.lineTo(t1.x, t1.y);
+              ctx.strokeStyle = `rgba(255, 105, 160, ${ratio * 0.45})`;
+              ctx.lineWidth = ratio * 3.4;
+              ctx.stroke();
             }
+          }
+
+          ctx.save();
+          ctx.translate(arrow.x, arrow.y);
+          ctx.rotate(arrow.angle);
+          drawArrowGraphic(ctx, -arrow.length, 0, arrow.length);
+          ctx.restore();
+        }
+      }
+
+      function drawArrowGraphic(context, tailX, tailY, len) {
+        const tipX = tailX + len;
+
+        context.save();
+        context.fillStyle = '#f03e7b';
+        context.beginPath();
+        context.moveTo(tailX + 2, tailY);
+        context.lineTo(tailX + 17, tailY - 7.5);
+        context.lineTo(tailX + 24, tailY - 7.5);
+        context.lineTo(tailX + 12, tailY);
+        context.closePath();
+        context.fill();
+
+        context.beginPath();
+        context.moveTo(tailX + 2, tailY);
+        context.lineTo(tailX + 17, tailY + 7.5);
+        context.lineTo(tailX + 24, tailY + 7.5);
+        context.lineTo(tailX + 12, tailY);
+        context.closePath();
+        context.fill();
+        context.restore();
+
+        context.beginPath();
+        context.moveTo(tailX, tailY);
+        context.lineTo(tipX - 11, tailY);
+        context.strokeStyle = '#231c1a';
+        context.lineWidth = 2.4;
+        context.lineCap = 'round';
+        context.stroke();
+
+        context.beginPath();
+        context.moveTo(tipX + 4, tailY);
+        context.lineTo(tipX - 12, tailY - 6);
+        context.lineTo(tipX - 8.5, tailY);
+        context.lineTo(tipX - 12, tailY + 6);
+        context.closePath();
+        context.fillStyle = '#d81b60';
+        context.fill();
+      }
+
+      function spawnHeartBurst(x, y) {
+        burstParticles = [];
+        const colors = ['#ff4d8d', '#ff85b3', '#d81b60', '#ffc2d6', '#ffd166', '#ffffff'];
+        for (let i = 0; i < 42; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2.2 + Math.random() * 6.2;
+          burstParticles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            size: 5 + Math.random() * 7.5,
+            rotation: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.14,
+            color: colors[i % colors.length],
+            isHeart: i % 2 === 0,
+            alpha: 1,
+            decay: 0.016 + Math.random() * 0.012
+          });
+        }
+      }
+
+      function updateAndDrawBurstParticles() {
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const p = burstParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.09;
+          p.vx *= 0.98;
+          p.rotation += p.vRot;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.fillStyle = p.color;
+
+          if (p.isHeart) {
+            traceHeartPath(ctx, p.size);
+            ctx.fill();
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.42, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+
+      function drawExpandingHeartOverlay() {
+        if (targetHeart.expandRadius <= 0) return;
+        const s = targetHeart.expandRadius;
+
+        ctx.save();
+        ctx.translate(targetHeart.x, targetHeart.y - s * 0.42);
+        const grad = ctx.createRadialGradient(0, s * 0.45, s * 0.05, 0, s * 0.45, s * 1.15);
+        grad.addColorStop(0, '#e91e63');
+        grad.addColorStop(0.55, '#c2185b');
+        grad.addColorStop(1, '#7a093c');
+
+        traceHeartPath(ctx, s);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // =========================================================
+      // ACT 3: LUSH, COMPLETELY FULL HEART TREE CANOPY
+      // =========================================================
+      function getHeartOffset(t, r, scale) {
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(
+          13 * Math.cos(t) -
+          5 * Math.cos(2 * t) -
+          2 * Math.cos(3 * t) -
+          Math.cos(4 * t)
+        );
+        return {
+          dx: hx * scale * r,
+          dy: hy * scale * r
+        };
+      }
+
+      function buildTreeStructure() {
+        treeBranches = [];
+        canopyBlossoms = [];
+        fallingPetals = [];
+
+        if (heartSpriteCache.length === 0) {
+          initHeartSprites();
+        }
+
+        const portrait = isPortraitMobile();
+
+        // Medium, slightly plump heart crown matching image_5b3b3d.png
+        const canopyCenterX = portrait ? width * 0.50 : width * 0.67;
+        const canopyCenterY = portrait ? height * 0.29 : height * 0.39;
+
+        const canopyScale = portrait
+          ? Math.min((width * 0.72) / 32, (height * 0.36) / 30)
+          : Math.min((width * 0.38) / 32, (height * 0.48) / 30);
+
+        const heartBottomTipY = canopyCenterY + 17 * canopyScale;
+
+        const trunkBaseX = canopyCenterX;
+        const trunkBaseY = portrait
+          ? Math.min(height * 0.63, heartBottomTipY + canopyScale * 7.2)
+          : height + 6;
+
+        const trunkForkY = canopyCenterY + 5.0 * canopyScale;
+
+        // Main Trunk
+        treeBranches.push({
+          x0: trunkBaseX,
+          y0: trunkBaseY,
+          cx: trunkBaseX - canopyScale * 0.5,
+          cy: (trunkBaseY + trunkForkY) * 0.52,
+          x1: canopyCenterX,
+          y1: trunkForkY,
+          thickness: Math.max(9, canopyScale * 1.05),
+          depth: 0,
+          startProgress: 0.0,
+          endProgress: 0.45
         });
 
-        document.getElementById('open-button').addEventListener('click', function() {
-            const envelope = document.getElementById('envelope');
-            const flap = envelope.querySelector('.envelope-flap');
-            flap.style.transform = 'rotateX(180deg)';
-            setTimeout(() => {
-                envelope.style.display = 'none';
-                document.getElementById('birthday').style.display = 'block';
-            }, 500);
+        // Subtle dark internal branches tucked neatly inside the heart crown (r <= 0.68)
+        const primaryTargets = [
+          {
+            t: -Math.PI * 0.35,
+            r: 0.54,
+            curveBend: -0.18,
+            subs: [{ t: -Math.PI * 0.24, r: 0.66, bend: -0.08 }]
+          },
+          {
+            t: 0.0,
+            r: 0.46,
+            curveBend: 0.05,
+            subs: [
+              { t: -Math.PI * 0.12, r: 0.64, bend: -0.08 },
+              { t: Math.PI * 0.12, r: 0.64, bend: 0.08 }
+            ]
+          },
+          {
+            t: Math.PI * 0.35,
+            r: 0.54,
+            curveBend: 0.18,
+            subs: [{ t: Math.PI * 0.24, r: 0.66, bend: 0.08 }]
+          }
+        ];
+
+        const baseThick = Math.max(9, canopyScale * 1.05);
+
+        primaryTargets.forEach((branchSpec) => {
+          const endOffset = getHeartOffset(branchSpec.t, branchSpec.r, canopyScale);
+          const x1 = canopyCenterX + endOffset.dx;
+          const y1 = canopyCenterY + endOffset.dy;
+
+          const midX = (canopyCenterX + x1) * 0.5;
+          const midY = (trunkForkY + y1) * 0.5;
+          const perpX = -(y1 - trunkForkY) * branchSpec.curveBend;
+          const perpY = (x1 - canopyCenterX) * branchSpec.curveBend;
+
+          treeBranches.push({
+            x0: canopyCenterX,
+            y0: trunkForkY,
+            cx: midX + perpX,
+            cy: midY + perpY,
+            x1,
+            y1,
+            thickness: baseThick * 0.5,
+            depth: 1,
+            startProgress: 0.40,
+            endProgress: 0.72
+          });
+
+          if (branchSpec.subs) {
+            branchSpec.subs.forEach((sub) => {
+              const subOff = getHeartOffset(sub.t, sub.r, canopyScale);
+              const sx1 = canopyCenterX + subOff.dx;
+              const sy1 = canopyCenterY + subOff.dy;
+
+              treeBranches.push({
+                x0: x1,
+                y0: y1,
+                cx: (x1 + sx1) * 0.5,
+                cy: (y1 + sy1) * 0.5 - canopyScale * (sub.bend || 0.25),
+                x1: sx1,
+                y1: sy1,
+                thickness: baseThick * 0.34,
+                depth: 2,
+                startProgress: 0.65,
+                endProgress: 0.95
+              });
+            });
+          }
         });
 
-        // Cake interaction
-        const cake = document.getElementById('cake');
-        let isDragging = false;
-        let startX, startY, rotateX = 0, rotateY = 0;
+        // Cluster & dense interior fill (~3000 3D hearts) across the entire heart crown
+        const baseHeartSize = Math.max(8.2, canopyScale * 0.72);
+        const maxHearts = 3000;
+        const clusterCenters = [];
 
-        cake.addEventListener('mousedown', (e) => {
-            isDragging = true;
-            startX = e.clientX;
-            startY = e.clientY;
-            cake.style.cursor = 'grabbing';
+        const anchorCount = portrait ? 150 : 180;
+        const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+        for (let a = 0; a < anchorCount; a++) {
+          const frac = (a + 0.5) / anchorCount;
+          const r = Math.sqrt(frac) * 0.94;
+          const t = a * goldenAngle;
+          const off = getHeartOffset(t, r, canopyScale);
+          clusterCenters.push({
+            x: canopyCenterX + off.dx,
+            y: canopyCenterY + off.dy,
+            rRatio: r,
+            spriteIdx: a % heartSpriteCache.length
+          });
+        }
+
+        // Perimeter cluster anchors along the heart outline
+        const rimAnchors = 64;
+        for (let k = 0; k < rimAnchors; k++) {
+          const t = (k / rimAnchors) * Math.PI * 2;
+          const off = getHeartOffset(t, 0.97, canopyScale);
+          clusterCenters.push({
+            x: canopyCenterX + off.dx,
+            y: canopyCenterY + off.dy,
+            rRatio: 0.97,
+            spriteIdx: (k + 2) % heartSpriteCache.length
+          });
+        }
+
+        const clusterRadius = baseHeartSize * 1.35;
+        const perCluster = Math.ceil(maxHearts / clusterCenters.length);
+        clusterCenters.forEach((c, idx) => {
+          if (canopyBlossoms.length >= maxHearts) return;
+          const heartsInCluster = idx < anchorCount ? perCluster : Math.max(6, Math.floor(perCluster * 0.7));
+          for (let m = 0; m < heartsInCluster; m++) {
+            if (canopyBlossoms.length >= maxHearts) break;
+            const ang = (m / heartsInCluster) * Math.PI * 2 + (Math.random() - 0.5) * 0.85;
+            const rad = m === 0 ? 0 : (0.2 + Math.random() * 0.95) * clusterRadius;
+            const px = c.x + Math.cos(ang) * rad;
+            const py = c.y + Math.sin(ang) * rad;
+
+            const spriteIdx =
+              m === 0
+                ? c.spriteIdx
+                : (c.spriteIdx + (Math.random() < 0.68 ? 0 : 1 + Math.floor(Math.random() * 3))) %
+                  heartSpriteCache.length;
+
+            const sizeMult = 0.78 + Math.random() * 0.48;
+            const bloomDelay = 0.03 + Math.min(1, c.rRatio) * 0.36 + Math.random() * 0.16;
+
+            canopyBlossoms.push({
+              x: px,
+              y: py,
+              targetSize: baseHeartSize * sizeMult,
+              currentScale: 0,
+              rotation: (Math.random() - 0.5) * 0.68,
+              swayPhase: Math.random() * Math.PI * 2,
+              swaySpeed: 1.0 + Math.random() * 1.0,
+              spriteIdx,
+              delay: bloomDelay,
+              bloomTime: 0
+            });
+          }
         });
 
-        document.addEventListener('mousemove', (e) => {
-            if (!isDragging) return;
-            const deltaX = e.clientX - startX;
-            const deltaY = e.clientY - startY;
-            rotateY += deltaX * 0.5;
-            rotateX -= deltaY * 0.5;
-            cake.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-        });
+        // Fill remaining interior slots evenly inside the heart silhouette up to 3000 hearts
+        let guard = 0;
+        while (canopyBlossoms.length < maxHearts && guard < maxHearts * 6) {
+          guard++;
+          const r = Math.sqrt(Math.random()) * 0.96;
+          const t = Math.random() * Math.PI * 2;
+          const off = getHeartOffset(t, r, canopyScale);
+          const px = canopyCenterX + off.dx + (Math.random() - 0.5) * baseHeartSize * 0.65;
+          const py = canopyCenterY + off.dy + (Math.random() - 0.5) * baseHeartSize * 0.65;
+          const spriteIdx = Math.floor(Math.random() * heartSpriteCache.length);
+          const sizeMult = 0.76 + Math.random() * 0.46;
+          const bloomDelay = 0.04 + r * 0.38 + Math.random() * 0.15;
 
-        document.addEventListener('mouseup', () => {
-            isDragging = false;
-            cake.style.cursor = 'grab';
+          canopyBlossoms.push({
+            x: px,
+            y: py,
+            targetSize: baseHeartSize * sizeMult,
+            currentScale: 0,
+            rotation: (Math.random() - 0.5) * 0.68,
+            swayPhase: Math.random() * Math.PI * 2,
+            swaySpeed: 1.0 + Math.random() * 1.0,
+            spriteIdx,
+            delay: bloomDelay,
+            bloomTime: 0
+          });
+        }
+
+        // Back-to-front sorting for 3D cluster layering
+        canopyBlossoms.sort((a, b) => a.y - b.y);
+      }
+
+      function spawnFallingPetal() {
+        if (canopyBlossoms.length === 0) return;
+        const source = canopyBlossoms[Math.floor(Math.random() * canopyBlossoms.length)];
+        if (source.currentScale < 0.75) return;
+
+        const petalColors = ['#ff4d8d', '#e91e63', '#ff758f', '#f7a072', '#ffc15e'];
+        fallingPetals.push({
+          x: source.x,
+          y: source.y,
+          vx: -0.35 - Math.random() * 0.7,
+          vy: 0.65 + Math.random() * 0.9,
+          size: 5 + Math.random() * 4.5,
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.05,
+          swayPhase: Math.random() * Math.PI * 2,
+          color: petalColors[source.spriteIdx % petalColors.length],
+          alpha: 0.88
         });
-    </script>
+      }
+
+      function drawTreeAndCanopy(dt) {
+        if (treeGrowthProgress < 1) {
+          treeGrowthProgress = Math.min(1, treeGrowthProgress + dt * 0.68);
+        }
+
+        // 1. Draw Smooth Organic Tapering Trunk & Internal Branches
+        ctx.save();
+        ctx.lineCap = 'round';
+        for (let i = 0; i < treeBranches.length; i++) {
+          const b = treeBranches[i];
+          if (treeGrowthProgress <= b.startProgress) continue;
+
+          const localT = Math.min(
+            1,
+            (treeGrowthProgress - b.startProgress) / Math.max(0.01, b.endProgress - b.startProgress)
+          );
+
+          const steps = 14;
+          const maxStep = Math.max(1, Math.floor(steps * localT));
+
+          for (let s = 0; s < maxStep; s++) {
+            const t0 = (s / steps) * localT;
+            const t1 = ((s + 1) / steps) * localT;
+
+            const p0x = (1 - t0) * (1 - t0) * b.x0 + 2 * (1 - t0) * t0 * b.cx + t0 * t0 * b.x1;
+            const p0y = (1 - t0) * (1 - t0) * b.y0 + 2 * (1 - t0) * t0 * b.cy + t0 * t0 * b.y1;
+            const p1x = (1 - t1) * (1 - t1) * b.x0 + 2 * (1 - t1) * t1 * b.cx + t1 * t1 * b.x1;
+            const p1y = (1 - t1) * (1 - t1) * b.y0 + 2 * (1 - t1) * t1 * b.cy + t1 * t1 * b.y1;
+
+            ctx.beginPath();
+            ctx.moveTo(p0x, p0y);
+            ctx.lineTo(p1x, p1y);
+            ctx.strokeStyle = b.depth === 0 ? '#4a3228' : '#593c30';
+            ctx.lineWidth = Math.max(1.4, b.thickness * (1 - t0 * 0.36));
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+
+        // Trigger Canopy Blooming & Typography once trunk and limbs start forming
+        if (treeGrowthProgress >= 0.45 && !canopyBloomStarted) {
+          canopyBloomStarted = true;
+          stage3TextContainer.classList.add('active');
+        }
+
+        // 2. Draw Cached 3D Heart Cluster Blossoms
+        if (canopyBloomStarted && heartSpriteCache.length > 0) {
+          const baseSpriteSpan = 64 * 0.72;
+          for (let i = 0; i < canopyBlossoms.length; i++) {
+            const h = canopyBlossoms[i];
+            h.bloomTime += dt;
+            if (h.bloomTime < h.delay) continue;
+
+            const age = h.bloomTime - h.delay;
+            if (age < 0.52) {
+              const p = age / 0.52;
+              const c1 = 1.70158;
+              const c3 = c1 + 1;
+              h.currentScale = 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2);
+            } else {
+              h.currentScale = 1;
+            }
+
+            h.swayPhase += dt * h.swaySpeed;
+            const swayAngle = h.rotation + Math.sin(h.swayPhase) * 0.055;
+            const sz = h.targetSize * Math.max(0, h.currentScale);
+
+            if (sz <= 0.5) continue;
+
+            const drawSize = (sz / 12) * baseSpriteSpan;
+            const sprite = heartSpriteCache[h.spriteIdx];
+
+            ctx.save();
+            ctx.translate(h.x, h.y);
+            ctx.rotate(swayAngle);
+            ctx.drawImage(sprite, -drawSize * 0.5, -drawSize * 0.5, drawSize, drawSize);
+            ctx.restore();
+          }
+
+          if (Math.random() < dt * 2.0 && fallingPetals.length < 18) {
+            spawnFallingPetal();
+          }
+        }
+
+        // 3. Falling Petals
+        for (let i = fallingPetals.length - 1; i >= 0; i--) {
+          const p = fallingPetals[i];
+          p.swayPhase += dt * 2.4;
+          p.x += p.vx + Math.sin(p.swayPhase) * 0.5;
+          p.y += p.vy;
+          p.rotation += p.vRot;
+
+          if (p.y > height - 60) {
+            p.alpha -= dt * 0.85;
+          }
+
+          if (p.alpha <= 0 || p.y > height + 20) {
+            fallingPetals.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.fillStyle = p.color;
+          traceHeartPath(ctx, p.size);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function updateAndDrawDust(dt) {
+        for (let i = 0; i < dustParticles.length; i++) {
+          const d = dustParticles[i];
+          d.x += d.vx;
+          d.y += d.vy;
+          d.phase += dt * 1.8;
+
+          if (d.y < -10) d.y = height + 10;
+          if (d.x < -10) d.x = width + 10;
+          if (d.x > width + 10) d.x = -10;
+
+          const alpha = d.alpha * (0.65 + 0.35 * Math.sin(d.phase));
+          ctx.fillStyle = `rgba(255, 248, 240, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // =========================================================
+      // UNIFIED POINTER EVENTS (MOBILE TOUCH + DESKTOP MOUSE)
+      // =========================================================
+      function fireArrow() {
+        if (state !== 'BOW_IDLE' && state !== 'BOW_DRAGGING') return;
+
+        state = 'ARROW_FLYING';
+        stage1BottomHint.style.opacity = '0';
+
+        bow.stringVibration = Math.max(12, bow.pullDistance * 0.25);
+        bow.vibrationTime = 0;
+        bow.pullDistance = 0;
+
+        const exactAngle = Math.atan2(targetHeart.y - bow.y, targetHeart.x - bow.x);
+        const blendedAngle = bow.angle * 0.20 + exactAngle * 0.80;
+        bow.angle = blendedAngle;
+
+        const speed = Math.max(18, Math.min(28, Math.max(width, height) * 0.025));
+        arrow.x = bow.x + Math.cos(blendedAngle) * (bow.radius * 0.4 + arrow.length);
+        arrow.y = bow.y + Math.sin(blendedAngle) * (bow.radius * 0.4 + arrow.length);
+        arrow.vx = Math.cos(blendedAngle) * speed;
+        arrow.vy = Math.sin(blendedAngle) * speed;
+        arrow.angle = blendedAngle;
+        arrow.inFlight = true;
+        arrow.trail = [];
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (state !== 'BOW_IDLE') return;
+        dragState.active = true;
+        dragState.pointerId = e.pointerId;
+        dragState.startX = e.clientX;
+        dragState.startY = e.clientY;
+        dragState.currX = e.clientX;
+        dragState.currY = e.clientY;
+        state = 'BOW_DRAGGING';
+        if (canvas.setPointerCapture) {
+          canvas.setPointerCapture(e.pointerId);
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!dragState.active || state !== 'BOW_DRAGGING' || e.pointerId !== dragState.pointerId) return;
+        dragState.currX = e.clientX;
+        dragState.currY = e.clientY;
+
+        const dx = dragState.startX - dragState.currX;
+        const dy = dragState.startY - dragState.currY;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist > 6) {
+          bow.pullDistance = Math.min(bow.maxPull, dist * 0.78);
+          const pullAngle = Math.atan2(dy, dx);
+          let diff = pullAngle - bow.baseAngle;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          const clampedDiff = Math.max(-0.48, Math.min(0.48, diff));
+          bow.angle = bow.baseAngle + clampedDiff;
+        }
+      });
+
+      function endPointerDrag(e) {
+        if (!dragState.active || state !== 'BOW_DRAGGING') return;
+        if (e && dragState.pointerId !== null && e.pointerId !== dragState.pointerId) return;
+        dragState.active = false;
+        dragState.pointerId = null;
+
+        if (bow.pullDistance < 14) {
+          bow.pullDistance = 48;
+          bow.angle = bow.baseAngle;
+        }
+        fireArrow();
+      }
+
+      canvas.addEventListener('pointerup', endPointerDrag);
+      canvas.addEventListener('pointercancel', endPointerDrag);
+
+      // =========================================================
+      // STAGE TRANSITIONS & LANGUAGE TOGGLE
+      // =========================================================
+      function enterStage2Cinema() {
+        state = 'CINEMA_REVEAL';
+        stage1UI.style.opacity = '0';
+        stage2Overlay.classList.add('active');
+
+        clearTimeout(stage2Timer);
+        stage2Timer = setTimeout(() => {
+          enterStage3Tree();
+        }, 3800);
+      }
+
+      function enterStage3Tree() {
+        if (state === 'TREE_GROWING') return;
+        clearTimeout(stage2Timer);
+        state = 'TREE_GROWING';
+
+        stage2Overlay.classList.remove('active');
+        treeGrowthProgress = 0;
+        canopyBloomStarted = false;
+        buildTreeStructure();
+      }
+
+      skipToTreeBtn.addEventListener('click', enterStage3Tree);
+
+      function resetExperience() {
+        clearTimeout(stage2Timer);
+        state = 'BOW_IDLE';
+
+        stage1UI.style.opacity = '1';
+        stage1BottomHint.style.opacity = '1';
+        targetHeart.hitScale = 1;
+        targetHeart.expandRadius = 0;
+
+        bow.pullDistance = 0;
+        bow.stringVibration = 0;
+        bow.angle = bow.baseAngle;
+
+        arrow.inFlight = false;
+        arrow.embedded = false;
+        arrow.trail = [];
+        burstParticles = [];
+
+        stage2Overlay.classList.remove('active');
+        stage3TextContainer.classList.remove('active');
+        treeGrowthProgress = 0;
+        canopyBloomStarted = false;
+      }
+
+      replayBtn.addEventListener('click', resetExperience);
+
+      langToggleBtn.addEventListener('click', () => {
+        const nextLang = currentLang === 'en' ? 'ar' : 'en';
+        applyLanguageUI(nextLang);
+        if (state === 'TREE_GROWING') {
+          stage3TextContainer.classList.add('active');
+        }
+      });
+
+      // =========================================================
+      // PERSONALIZATION MODAL LOGIC
+      // =========================================================
+      function openCustomizeModal() {
+        const content = getActiveContent(currentLang);
+        inputName.value = content.name;
+        inputOpening.value = content.opening;
+        inputMainGreeting.value = content.main;
+        inputClosing.value = content.footer;
+
+        customizeModal.classList.remove('hidden');
+        customizeModal.classList.add('flex');
+      }
+
+      function closeCustomizeModal() {
+        customizeModal.classList.add('hidden');
+        customizeModal.classList.remove('flex');
+      }
+
+      customizeBtn.addEventListener('click', openCustomizeModal);
+      closeModalBtn.addEventListener('click', closeCustomizeModal);
+      cancelModalBtn.addEventListener('click', closeCustomizeModal);
+
+      applyCustomBtn.addEventListener('click', () => {
+        const t = TRANSLATIONS[currentLang];
+        customByLang[currentLang] = {
+          name: inputName.value.trim(),
+          opening: inputOpening.value.trim() || t.eyebrow,
+          main: inputMainGreeting.value.trim() || t.mainMessage,
+          footer: inputClosing.value.trim() || t.footerMessage
+        };
+
+        applyLanguageUI(currentLang);
+        closeCustomizeModal();
+        resetExperience();
+      });
+
+      // =========================================================
+      // MAIN ANIMATION LOOP
+      // =========================================================
+      function animate(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        ctx.clearRect(0, 0, width, height);
+
+        if (state !== 'CINEMA_REVEAL') {
+          updateAndDrawDust(dt);
+        }
+
+        if (
+          state === 'BOW_IDLE' ||
+          state === 'BOW_DRAGGING' ||
+          state === 'ARROW_FLYING' ||
+          state === 'HEART_EXPANDING'
+        ) {
+          targetHeart.pulsePhase += dt * 3.1;
+
+          if (bow.stringVibration > 0.01) {
+            bow.vibrationTime += dt;
+            bow.stringVibration *= Math.pow(0.06, dt);
+          }
+
+          if (arrow.inFlight) {
+            arrow.x += arrow.vx;
+            arrow.y += arrow.vy;
+            arrow.trail.push({ x: arrow.x, y: arrow.y });
+            if (arrow.trail.length > 10) arrow.trail.shift();
+
+            const distToHeart = Math.hypot(arrow.x - targetHeart.x, arrow.y - targetHeart.y);
+            if (distToHeart <= targetHeart.baseRadius * 0.74) {
+              arrow.inFlight = false;
+              arrow.embedded = true;
+              targetHeart.hitScale = 1.24;
+              spawnHeartBurst(targetHeart.x, targetHeart.y);
+
+              setTimeout(() => {
+                state = 'HEART_EXPANDING';
+                targetHeart.expandRadius = targetHeart.baseRadius * 1.2;
+              }, 340);
+            }
+          }
+
+          if (targetHeart.hitScale > 1 && state !== 'HEART_EXPANDING') {
+            targetHeart.hitScale += (1 - targetHeart.hitScale) * Math.min(1, dt * 10);
+          }
+
+          drawGlossyTargetHeart();
+          drawBowAndArrow();
+          updateAndDrawBurstParticles();
+
+          if (state === 'HEART_EXPANDING') {
+            const maxDim = Math.hypot(width, height) * 1.45;
+            targetHeart.expandRadius += (maxDim - targetHeart.expandRadius) * Math.min(1, dt * 6.2) + dt * 520;
+            drawExpandingHeartOverlay();
+
+            if (targetHeart.expandRadius >= maxDim * 0.92) {
+              enterStage2Cinema();
+            }
+          }
+        }
+
+        if (state === 'TREE_GROWING') {
+          drawTreeAndCanopy(dt);
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
+      applyLanguageUI('en');
+      resizeCanvas();
+      initDust();
+      requestAnimationFrame(animate);
+    })();
+  </script>
 </body>
 </html>
